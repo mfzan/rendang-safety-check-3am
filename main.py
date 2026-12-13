@@ -9,7 +9,15 @@ import os
 ENTRY = "3 a.m. and you're eating your sister's rendang 'to check it's safe' — she'll blame me at breakfast, but I saw you rehearse this lie."
 
 
+def verify(entry):
+    # Gate: at most 160 chars; leftover, excuse and blame all present.
+    assert 0 < len(entry) <= 160, len(entry)
+    for required in ("rendang", "check it's safe", "blame me at breakfast"):
+        assert required in entry, required
+
+
 def publish():
+    verify(ENTRY)
     os.umask(0o022)
     os.makedirs("/output", exist_ok=True)
     filename = "/output/entry.txt"
